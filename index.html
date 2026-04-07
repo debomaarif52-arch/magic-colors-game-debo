@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0c29">
+    <title>Magic Colors - Petualangan Warna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: white;
+            touch-action: manipulation;
+        }
+
+        /* FANTASY BACKGROUND dengan GRADASI UNGGU-BIRU-EMAS */
+        .fantasy-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                #1e1b4b 0%,
+                #312e81 15%,
+                #3730a3 30%,
+                #6366f1 45%,
+                #8b5cf6 60%,
+                #a855f7 70%,
+                #d946ef 78%,
+                #f59e0b 88%,
+                #fbbf24 100%);
+            background-size: 400% 400%;
+            animation: gradientElegant 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientElegant {
+            0%, 100% { 
+                background-position: 0% 50%;
+                transform: scale(1);
+            }
+            25% { 
+                background-position: 50% 100%;
+                transform: scale(1.05);
+            }
+            50% { 
+                background-position: 100% 50%;
+                transform: scale(1);
+            }
+            75% { 
+                background-position: 50% 0%;
+                transform: scale(1.05);
+            }
+        }
+
+        /* METEORIT JATUH */
+        .meteor {
+            position: absolute;
+            width: 3px;
+            height: 100px;
+            background: linear-gradient(to bottom, 
+                transparent 0%,
+                rgba(255, 255, 255, 0.9) 20%,
+                rgba(251, 191, 36, 0.8) 50%,
+                transparent 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 20px rgba(251, 191, 36, 0.8),
+                0 0 40px rgba(255, 255, 255, 0.6),
+                0 0 60px rgba(168, 85, 247, 0.4);
+            animation: meteorFall 3s linear infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .meteor:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .meteor:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .meteor:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .meteor:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+        .meteor:nth-child(5) { left: 85%; animation-delay: 3s; }
+        .meteor:nth-child(6) { left: 20%; animation-delay: 5s; }
+        .meteor:nth-child(7) { left: 60%; animation-delay: 2.5s; }
+
+        @keyframes meteorFall {
+            0% { transform: translateY(-150px) rotate(45deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(calc(100vh + 150px)) rotate(45deg); opacity: 0; }
+        }
+
+        /* STARS */
+        .stars, .stars2 {
+            position: absolute;
+            width: 100%;
+            height: 60%;
+            top: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .stars {
+            background-image: 
+                radial-gradient(2px 2px at 50px 100px, white, transparent),
+                radial-gradient(2px 2px at 150px 200px, white, transparent),
+                radial-gradient(1px 1px at 250px 150px, white, transparent);
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            animation: starTwinkle 3s ease-in-out infinite;
+        }
+
+        .stars2 {
+            background-image: 
+                radial-gradient(2px 2px at 100px 150px, white, transparent),
+                radial-gradient(1px 1px at 200px 100px, white, transparent);
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: starTwinkle 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* MOON */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, 
+                #fef3c7 0%,
+                #fde68a 20%,
+                #fbbf24 40%,
+                #f59e0b 60%,
+                #d946ef 80%,
+                #a855f7 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px rgba(251, 191, 36, 0.8),
+                0 0 100px rgba(168, 85, 247, 0.6),
+                0 0 140px rgba(245, 158, 11, 0.4),
+                inset -10px -10px 30px rgba(168, 85, 247, 0.3);
+            animation: moonFloat 6s ease-in-out infinite, moonGlow 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes moonFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { 
+                box-shadow: 0 0 60px rgba(251, 191, 36, 0.8), 0 0 100px rgba(168, 85, 247, 0.6), 0 0 140px rgba(245, 158, 11, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 80px rgba(251, 191, 36, 1), 0 0 120px rgba(168, 85, 247, 0.8), 0 0 160px rgba(245, 158, 11, 0.6);
+            }
+        }
+
+        /* CLOUDS */
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            width: 200px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, 
+                rgba(251, 191, 36, 0.3) 0%, 
+                rgba(168, 85, 247, 0.2) 50%,
+                rgba(245, 158, 11, 0.1) 100%);
+            border-radius: 100px;
+            filter: blur(20px);
+        }
+
+        .cloud1 { bottom: 20%; left: 0; animation: cloudMove1 25s ease-in-out infinite; }
+        .cloud2 { bottom: 30%; right: 0; animation: cloudMove2 30s ease-in-out infinite; }
+        .cloud3 { bottom: 15%; left: 50%; animation: cloudMove1 28s ease-in-out infinite; }
+
+        @keyframes cloudMove1 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(100px); }
+        }
+
+        @keyframes cloudMove2 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-100px); }
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            animation: fadeIn 0.5s;
+            overflow-y: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* LOBBY */
+        .lobby-container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: lobbyEntrance 1s ease-out;
+            padding: 20px 15px;
+        }
+
+        @keyframes lobbyEntrance {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 0 60px rgba(251, 191, 36, 0.6);
+            animation: framePulse 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes framePulse {
+            0%, 100% { box-shadow: 0 0 60px rgba(251, 191, 36, 0.6); }
+            50% { box-shadow: 0 0 80px rgba(251, 191, 36, 0.8); }
+        }
+
+        .lobby-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, transparent 70%);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .welcome-title {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            line-height: 1.2;
+        }
+
+        .magic-text {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.3em;
+            display: block;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* BUTTONS */
+        .btn-magic {
+            width: 100%;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-magic:active { transform: scale(0.98); }
+        .btn-play { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .btn-gacha { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #0f0c29; }
+        .btn-gacha-bulk { background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%); color: white; }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 15px;
+            -webkit-appearance: none;
+        }
+
+        /* CONTAINERS */
+        .info-container, .menu-container, .level-container, .game-container, .collection-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 25px 20px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* STATS */
+        .player-stats {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 15px;
+        }
+
+        .stat-label { display: block; font-size: 0.85em; opacity: 0.7; }
+        .stat-value { display: block; font-size: 1.3em; font-weight: 700; color: #fbbf24; }
+
+        /* GACHA SECTION */
+        .gacha-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+        }
+
+        .gacha-section h3 { color: #fbbf24; margin-bottom: 10px; font-size: 1.3em; }
+        .gacha-buttons { display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap; justify-content: center; }
+        .gacha-info { font-size: 0.9em; opacity: 0.9; margin: 10px 0; }
+
+        /* INFO CARD */
+        .info-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+
+        .info-section { margin-bottom: 20px; }
+        .info-section:last-child { margin-bottom: 0; }
+        .info-section h3 { color: #fbbf24; margin-bottom: 10px; font-size: 1.2em; }
+        .info-section ul, .info-section ol { padding-left: 20px; font-size: 0.95em; }
+        .info-section li { margin: 5px 0; line-height: 1.4; }
+
+        /* LEVELS */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .level-card:active { transform: scale(0.98); }
+        .level-card.easy { border-top: 4px solid #4ecdc4; }
+        .level-card.medium { border-top: 4px solid #f59e0b; }
+        .level-card.hard { border-top: 4px solid #ff6b6b; }
+        .level-card.extreme { border-top: 4px solid #a55eea; }
+
+        .level-icon { font-size: 2.5em; margin-bottom: 8px; }
+        .level-reward { display: block; color: #fbbf24; font-weight: 700; margin: 8px 0; font-size: 0.95em; }
+        .level-desc { font-size: 0.8em; opacity: 0.8; font-style: italic; line-height: 1.3; }
+
+        /* GAME */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .target-info {
+            background: rgba(251, 191, 36, 0.2);
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .sequence-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .seq-box {
+            width: 55px;
+            height: 55px;
+            border: 3px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .seq-box.active {
+            transform: scale(1.15);
+            border-style: solid;
+            animation: boxPop 0.5s ease-out;
+        }
+
+        @keyframes boxPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1.15); }
+        }
+
+        .seq-box.color-1 { background: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 30px rgba(255, 107, 107, 0.8); }
+        .seq-box.color-2 { background: #4ecdc4; border-color: #4ecdc4; box-shadow: 0 0 30px rgba(78, 205, 196, 0.8); }
+        .seq-box.color-3 { background: #ffe66d; border-color: #ffe66d; box-shadow: 0 0 30px rgba(255, 230, 109, 0.8); }
+        .seq-box.color-4 { background: #95a5a6; border-color: #95a5a6; box-shadow: 0 0 30px rgba(149, 165, 166, 0.8); }
+        .seq-box.color-5 { background: #a55eea; border-color: #a55eea; box-shadow: 0 0 30px rgba(165, 94, 234, 0.8); }
+        .seq-box.color-6 { background: #ff9ff3; border-color: #ff9ff3; box-shadow: 0 0 30px rgba(255, 159, 243, 0.8); }
+
+        .game-message { font-size: 1.2em; margin: 20px 0; font-weight: 600; line-height: 1.4; }
+
+        .question-box {
+            background: linear-gradient(135deg, rgba(118, 75, 162, 0.8) 0%, rgba(102, 126, 234, 0.8) 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .question-box h3 { font-size: 2.2em; color: #fbbf24; margin-top: 10px; }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .color-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+
+        .color-btn:active { transform: scale(0.98); }
+        .color-btn.btn-1 { background: #ff6b6b; }
+        .color-btn.btn-2 { background: #4ecdc4; }
+        .color-btn.btn-3 { background: #ffe66d; color: #0f0c29; }
+        .color-btn.btn-4 { background: #95a5a6; }
+        .color-btn.btn-5 { background: #a55eea; }
+        .color-btn.btn-6 { background: #ff9ff3; color: #0f0c29; }
+
+        /* COLLECTION - 100 ITEMS dengan UKURAN OPTIMAL */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .collection-item {
+            aspect-ratio: 1;
+            min-width: 45px;
+            min-height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .collection-item:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .collection-item.found {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.3) 0%, rgba(245, 158, 11, 0.3) 100%);
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+            opacity: 1;
+            filter: none;
+        }
+
+        .collection-item.not-found {
+            opacity: 0.35;
+            filter: blur(1px) grayscale(0.5);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .collection-item.common { border-color: #95a5a6; }
+        .collection-item.uncommon { border-color: #4ecdc4; }
+        .collection-item.rare { border-color: #f59e0b; }
+        .collection-item.epic { border-color: #a55eea; }
+        .collection-item.legendary { border-color: #ff6b6b; box-shadow: 0 0 20px rgba(255, 107, 107, 0.6); }
+        .collection-item.mythic { border-color: #e91e63; box-shadow: 0 0 25px rgba(233, 30, 99, 0.8); }
+
+        .collection-item.not-found::after {
+            content: attr(data-tier);
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 0.3em;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1px 3px;
+            border-radius: 3px;
+            opacity: 0.7;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(118, 75, 162, 0.95) 0%, rgba(102, 126, 234, 0.95) 100%);
+            padding: 30px 25px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: modalPop 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 { font-size: 1.8em; margin-bottom: 15px; color: #fbbf24; }
+        .gacha-item { width: 100px; height: 100px; background: rgba(255, 255, 255, 0.2); border-radius: 20px; margin: 20px auto; display: flex; align-items: center; justify-content: center; font-size: 50px; border: 3px solid rgba(255, 215, 0, 0.5); }
+        .item-rarity { font-weight: 700; margin-bottom: 20px; font-size: 1.1em; }
+        .final-score { font-size: 1.3em; margin: 20px 0; }
+        .final-score span { color: #fbbf24; font-weight: 700; font-size: 1.3em; }
+
+        /* RESPONSIVE - TABLET (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .collection-grid {
+                grid-template-columns: repeat(8, 1fr);
+                gap: 8px;
+            }
+            .collection-item {
+                min-width: 50px;
+                min-height: 50px;
+                font-size: 1.5em;
+            }
+        }
+
+        /* RESPONSIVE - MOBILE BESAR (481px - 768px) */
+        @media (max-width: 768px) {
+            .welcome-title { font-size: 1.9em; }
+            .photo-frame { width: 220px; height: 220px; }
+            .photo-glow { width: 220px; height: 220px; }
+            .levels-grid { grid-template-columns: 1fr; }
+            .color-options { grid-template-columns: 1fr 1fr; }
+            .seq-box { width: 50px; height: 50px; font-size: 1.2em; }
+            .moon { width: 70px; height: 70px; top: 30px; right: 50px; }
+            .gacha-buttons { flex-direction: column; }
+            .collection-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 6px;
+            }
+            .collection-item {
+                min-width: 48px;
+                min-height: 48px;
+                font-size: 1.4em;
+            }
+        }
+
+        /* RESPONSIVE - MOBILE KECIL (361px - 480px) */
+        @media (max-width: 480px) {
+            .screen { padding: 10px; }
+            .lobby-container { padding: 15px 10px; }
+            .welcome-title { font-size: 1.6em; }
+            .magic-text { font-size: 1.2em; }
+            .welcome-subtitle { font-size: 1em; }
+            .photo-frame { width: 180px; height: 180px; margin: 0 auto 20px; }
+            .photo-glow { width: 180px; height: 180px; }
+            .info-container, .menu-container, .level-container, .game-container, .collection-container { padding: 20px 15px; }
+            .stat-box { min-width: 80px; padding: 10px 8px; }
+            .stat-value { font-size: 1.1em; }
+            .levels-grid { gap: 10px; }
+            .level-card { padding: 15px; }
+            .level-icon { font-size: 2em; }
+            .seq-box { width: 45px; height: 45px; font-size: 1.1em; gap: 6px; }
+            .color-options { grid-template-columns: 1fr; gap: 8px; }
+            .color-btn { padding: 12px; font-size: 14px; }
+            .question-box h3 { font-size: 1.8em; }
+            .moon { width: 60px; height: 60px; top: 20px; right: 30px; }
+            .collection-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 5px;
+                padding: 10px;
+            }
+            .collection-item {
+                min-width: 45px;
+                min-height: 45px;
+                font-size: 1.3em;
+            }
+            .modal-content { padding: 25px 20px; }
+            .gacha-item { width: 80px; height: 80px; font-size: 40px; }
+            .btn-magic, .btn-secondary { padding: 13px 20px; font-size: 15px; }
+        }
+
+        /* RESPONSIVE - MOBILE SANGAT KECIL (≤360px) */
+        @media (max-width: 360px) {
+            .photo-frame { width: 150px; height: 150px; }
+            .photo-glow { width: 150px; height: 150px; }
+            .welcome-title { font-size: 1.4em; }
+            .seq-box { width: 40px; height: 40px; font-size: 1em; }
+            .collection-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 4px;
+                padding: 8px;
+            }
+            .collection-item {
+                min-width: 42px;
+                min-height: 42px;
+                font-size: 1.2em;
+            }
+        }
+
+        /* Prevent zoom on double tap */
+        @media (hover: none) {
+            button, input { touch-action: manipulation; }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.6);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Elements -->
+    <audio id="lobbyMusic" loop>
+        <source src="music_lobby.mp3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameMusic" loop>
+        <source src="cadangan music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Fantasy Background dengan METEORIT -->
+    <div class="fantasy-bg">
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        <div class="meteor"></div>
+        
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="moon"></div>
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+    </div>
+
+    <!-- PART 1: LOBBY DENGAN FOTO -->
+    <div id="lobbyScreen" class="screen active">
+        <div class="lobby-container">
+            <div class="photo-frame">
+                <img src="foto lobby.jpeg" alt="Fantasy Photo" class="lobby-photo" id="lobbyPhoto">
+                <div class="photo-glow"></div>
+            </div>
+            
+            <h1 class="welcome-title">Selamat Datang di<br><span class="magic-text">Magic Colors</span></h1>
+            <p class="welcome-subtitle">Petualangan Warna di Dunia Mimpi</p>
+            
+            <div class="input-group">
+                <input type="text" id="playerName" placeholder="Masukkan namamu..." maxlength="20" autocomplete="off">
+            </div>
+            
+            <button onclick="showGameInfo()" class="btn-magic" id="startBtn">
+                <span>MULAI PETUALANGAN ✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PART 2: INFO GAME -->
+    <div id="gameInfoScreen" class="screen">
+        <div class="info-container">
+            <h2 class="info-title">🎮 Cara Bermain</h2>
+            
+            <div class="info-card">
+                <div class="info-section">
+                    <h3>📋 Biodata Game</h3>
+                    <ul>
+                        <li>✨ <strong>Skor Awal:</strong> 15 Poin</li>
+                        <li>🎯 <strong>Target Menang:</strong> 100 Poin</li>
+                        <li>✅ <strong>Benar:</strong> +5 Poin</li>
+                        <li>❌ <strong>Salah:</strong> -5 Poin</li>
+                        <li>🎁 <strong>Koleksi:</strong> 100 Item Langka</li>
+                    </ul>
+                </div>
+                
+                <div class="info-section">
+                    <h3>🎲 Sistem Gacha</h3>
+                    <p>Gunakan poin untuk gacha! 1x = 5 poin, 10x = 15 poin (hemat!)</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>🧠 Cara Bermain</h3>
+                    <ol>
+                        <li>Perhatikan warna yang menyala berurutan</li>
+                        <li>Hafalkan warna di setiap posisi</li>
+                        <li>Jawab pertanyaan warna di posisi tertentu</li>
+                        <li>Kumpulkan 100 poin untuk menang!</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <button onclick="showMainMenu()" class="btn-magic">
+                <span>SAYA MENGERTI! 🌟</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PART 3: MAIN MENU dengan GACHA SYSTEM -->
+    <div id="mainMenuScreen" class="screen">
+        <div class="menu-container">
+            <h2 class="menu-title">Menu Utama</h2>
+            
+            <div class="player-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Pemain</span>
+                    <span class="stat-value" id="menuPlayerName">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Poin</span>
+                    <span class="stat-value" id="menuPoints">15</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Koleksi</span>
+                    <span class="stat-value" id="menuCollection">0/100</span>
+                </div>
+            </div>
+            
+            <div class="gacha-section">
+                <h3>🎁 Gacha System</h3>
+                <p class="gacha-info">Kumpulkan poin dan putar gacha untuk dapatkan item langka!</p>
+                
+                <div class="gacha-buttons">
+                    <button onclick="doGacha(1)" class="btn-magic" id="gachaBtn1">
+                        <span>🎲 1x Gacha (5 Poin)</span>
+                    </button>
+                    <button onclick="doGacha(10)" class="btn-magic btn-gacha-bulk" id="gachaBtn10">
+                        <span>🎰 10x Gacha (15 Poin) 💰</span>
+                    </button>
+                </div>
+                
+                <p class="gacha-info" id="gachaInfo">Poin Anda cukup untuk gacha!</p>
+            </div>
+            
+            <div class="collection-section">
+                <h3>🏆 Koleksi Hadiah</h3>
+                <button onclick="showCollection()" class="btn-menu" style="width:100%; padding:15px; border:none; border-radius:15px; background:rgba(255,255,255,0.1); color:white; cursor:pointer; margin:10px 0; font-size:15px;">
+                    <span>Lihat Koleksi (<span id="collectionCount">0</span>/100)</span>
+                </button>
+            </div>
+            
+            <button onclick="showLevelSelect()" class="btn-magic btn-play">
+                <span>🎮 LANJUTKAN BERMAIN</span>
+            </button>
+            
+            <button onclick="backToLobby()" class="btn-secondary">
+                <span>Kembali</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PART 4: LEVEL SELECTION -->
+    <div id="levelScreen" class="screen">
+        <div class="level-container">
+            <h2 class="level-title">Pilih Level Petualangan! 🌈</h2>
+            <p class="level-subtitle">Semakin sulit, semakin banyak poinnya! 💪</p>
+            
+            <div class="levels-grid">
+                <div class="level-card easy" onclick="selectLevel('easy')">
+                    <div class="level-icon">🌸</div>
+                    <h3>Mudah</h3>
+                    <p>3-4 warna</p>
+                    <span class="level-reward">+5 poin</span>
+                    <p class="level-desc">Cocok untuk pemula! Tenang saja, pelan-pelan ya~</p>
+                </div>
+                
+                <div class="level-card medium" onclick="selectLevel('medium')">
+                    <div class="level-icon">⭐</div>
+                    <h3>Sedang</h3>
+                    <p>4-5 warna</p>
+                    <span class="level-reward">+10 poin</span>
+                    <p class="level-desc">Sedikit tantangan! Kamu pasti bisa! Fight! 💪</p>
+                </div>
+                
+                <div class="level-card hard" onclick="selectLevel('hard')">
+                    <div class="level-icon">🔥</div>
+                    <h3>Sulit</h3>
+                    <p>5-6 warna</p>
+                    <span class="level-reward">+15 poin</span>
+                    <p class="level-desc">Wah, serius nih! Tapi aku yakin kamu hebat! 🌟</p>
+                </div>
+                
+                <div class="level-card extreme" onclick="selectLevel('extreme')">
+                    <div class="level-icon">💎</div>
+                    <h3>Sulit Sekali</h3>
+                    <p>6-7 warna</p>
+                    <span class="level-reward">+20 poin</span>
+                    <p class="level-desc">Level master! Ayo buktikan kemampuanmu! 🏆</p>
+                </div>
+            </div>
+            
+            <button onclick="showMainMenu()" class="btn-secondary">
+                <span>Kembali</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PART 5: THE GAME -->
+    <div id="gameScreen" class="screen">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="game-info">
+                    <span>Level: <strong id="gameLevel">1</strong></span>
+                    <span>Skor: <strong id="gameScore">15</strong></span>
+                </div>
+                <div class="target-info">
+                    Target: <strong>100</strong>
+                </div>
+            </div>
+            
+            <div class="sequence-area">
+                <div class="sequence-boxes" id="sequenceBoxes">
+                    <div class="seq-box" data-pos="1">1</div>
+                    <div class="seq-box" data-pos="2">2</div>
+                    <div class="seq-box" data-pos="3">3</div>
+                    <div class="seq-box" data-pos="4">4</div>
+                    <div class="seq-box" data-pos="5">5</div>
+                    <div class="seq-box" data-pos="6">6</div>
+                    <div class="seq-box" data-pos="7">7</div>
+                </div>
+            </div>
+            
+            <div class="game-message" id="gameMessage">
+                Perhatikan warnanya...
+            </div>
+            
+            <div class="question-section" id="questionSection" style="display: none;">
+                <div class="question-box">
+                    <p>Warna apakah yang ada di bagian nomor</p>
+                    <h3 id="questionPos">3?</h3>
+                </div>
+                
+                <div class="color-options" id="colorOptions">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+            
+            <button onclick="backToMainMenu()" class="btn-secondary">
+                <span>Keluar</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- COLLECTION SCREEN -->
+    <div id="collectionScreen" class="screen">
+        <div class="collection-container">
+            <h2>Koleksi Saya</h2>
+            <p class="collection-count">Ditemukan: <span id="foundCount">0</span>/100</p>
+            
+            <div class="collection-grid" id="collectionGrid">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button onclick="showMainMenu()" class="btn-magic">
+                <span>KEMBALI</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- GACHA RESULT MODAL -->
+    <div id="gachaModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Selamat!</h2>
+            <p id="gachaModalText">Kamu mendapatkan:</p>
+            <div class="gacha-item" id="gachaResult"></div>
+            <p class="item-rarity" id="itemRarity"></p>
+            <button onclick="closeGachaModal()" class="btn-magic">
+                <span>AMBIL</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2 id="gameOverTitle">Selamat! 🎉</h2>
+            <p id="gameOverMessage">Kamu menang!</p>
+            <p class="final-score">Skor Akhir: <span id="finalScore">0</span></p>
+            <button onclick="closeGameOver()" class="btn-magic">
+                <span>KEMBALI KE MENU</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Game State
+        let gameState = {
+            playerName: '',
+            points: 15,
+            collection: [],
+            maxCollection: 100,
+            currentLevel: 'easy',
+            sequence: [],
+            questionPosition: 0,
+            correctAnswer: '',
+            isShowingSequence: false,
+            musicEnabled: true,
+            lastGachaDate: null
+        };
+
+        // 100 Collection Items dengan Tier Berbeda
+        const collectionItems = [
+            // Common (20 items)
+            { emoji: '🌟', name: 'Bintang Kecil', rarity: 'common' },
+            { emoji: '✨', name: 'Kilauan', rarity: 'common' },
+            { emoji: '💫', name: 'Spiral Ajaib', rarity: 'common' },
+            { emoji: '⭐', name: 'Bintang Emas', rarity: 'common' },
+            { emoji: '🌙', name: 'Bulan Sabit', rarity: 'common' },
+            { emoji: '☁️', name: 'Awan Mimpi', rarity: 'common' },
+            { emoji: '🌈', name: 'Pelangi', rarity: 'common' },
+            { emoji: '💧', name: 'Tetesan Embun', rarity: 'common' },
+            { emoji: '🌼', name: 'Bunga Kecil', rarity: 'common' },
+            { emoji: '🍃', name: 'Daun Hijau', rarity: 'common' },
+            { emoji: '🌻', name: 'Bunga Matahari', rarity: 'common' },
+            { emoji: '🍁', name: 'Daun Musim', rarity: 'common' },
+            { emoji: '🌾', name: 'Padi Emas', rarity: 'common' },
+            { emoji: '🌱', name: 'Tunas Kecil', rarity: 'common' },
+            { emoji: '🪴', name: 'Tanaman', rarity: 'common' },
+            { emoji: '🌵', name: 'Kaktus', rarity: 'common' },
+            { emoji: '🌷', name: 'Tulip', rarity: 'common' },
+            { emoji: '🌹', name: 'Mawar', rarity: 'common' },
+            { emoji: '🌺', name: 'Kembang Sepatu', rarity: 'common' },
+            { emoji: '🌸', name: 'Bunga Sakura', rarity: 'common' },
+            
+            // Uncommon (25 items)
+            { emoji: '🔮', name: 'Bola Kristal', rarity: 'uncommon' },
+            { emoji: '🦋', name: 'Kupu Malam', rarity: 'uncommon' },
+            { emoji: '🌺', name: 'Bunga Ajaib', rarity: 'uncommon' },
+            { emoji: '🍀', name: 'Semanggi', rarity: 'uncommon' },
+            { emoji: '🎵', name: 'Not Musik', rarity: 'uncommon' },
+            { emoji: '🕯️', name: 'Lilin', rarity: 'uncommon' },
+            { emoji: '🗝️', name: 'Kunci Emas', rarity: 'uncommon' },
+            { emoji: '📜', name: 'Gulungan', rarity: 'uncommon' },
+            { emoji: '🧭', name: 'Kompas', rarity: 'uncommon' },
+            { emoji: '🎨', name: 'Palet Seni', rarity: 'uncommon' },
+            { emoji: '🎭', name: 'Topeng Teater', rarity: 'uncommon' },
+            { emoji: '🎪', name: 'Sirkus', rarity: 'uncommon' },
+            { emoji: '🎬', name: 'Clapperboard', rarity: 'uncommon' },
+            { emoji: '🎮', name: 'Gamepad', rarity: 'uncommon' },
+            { emoji: '🎯', name: 'Target', rarity: 'uncommon' },
+            { emoji: '🎲', name: 'Dadu', rarity: 'uncommon' },
+            { emoji: '🎳', name: 'Bowling', rarity: 'uncommon' },
+            { emoji: '🎰', name: 'Slot Machine', rarity: 'uncommon' },
+            { emoji: '🎱', name: 'Bola 8', rarity: 'uncommon' },
+            { emoji: '🎸', name: 'Gitar', rarity: 'uncommon' },
+            { emoji: '🎺', name: 'Terompet', rarity: 'uncommon' },
+            { emoji: '🎻', name: 'Biola', rarity: 'uncommon' },
+            { emoji: '🎹', name: 'Piano', rarity: 'uncommon' },
+            { emoji: '🥁', name: 'Drum', rarity: 'uncommon' },
+            { emoji: '🎷', name: 'Saxophone', rarity: 'uncommon' },
+            
+            // Rare (25 items)
+            { emoji: '💎', name: 'Permata', rarity: 'rare' },
+            { emoji: '👑', name: 'Mahkota', rarity: 'rare' },
+            { emoji: '🏆', name: 'Piala', rarity: 'rare' },
+            { emoji: '🎁', name: 'Hadiah', rarity: 'rare' },
+            { emoji: '🔥', name: 'Api Ungu', rarity: 'rare' },
+            { emoji: '⚡', name: 'Petir', rarity: 'rare' },
+            { emoji: '🌊', name: 'Ombak', rarity: 'rare' },
+            { emoji: '🌋', name: 'Gunung Api', rarity: 'rare' },
+            { emoji: '🏔️', name: 'Pegunungan', rarity: 'rare' },
+            { emoji: '🏰', name: 'Kastil', rarity: 'rare' },
+            { emoji: '⛲', name: 'Air Mancur', rarity: 'rare' },
+            { emoji: '🗿', name: 'Patung', rarity: 'rare' },
+            { emoji: '🏛️', name: 'Kuil Kuno', rarity: 'rare' },
+            { emoji: '🛕', name: 'Candi', rarity: 'rare' },
+            { emoji: '⛩️', name: 'Torii', rarity: 'rare' },
+            { emoji: '🏯', name: 'Istana', rarity: 'rare' },
+            { emoji: '🗼', name: 'Menara', rarity: 'rare' },
+            { emoji: '🏗️', name: 'Konstruksi', rarity: 'rare' },
+            { emoji: '🌉', name: 'Jembatan', rarity: 'rare' },
+            { emoji: '⛵', name: 'Kapal Layar', rarity: 'rare' },
+            { emoji: '🚀', name: 'Roket', rarity: 'rare' },
+            { emoji: '🛸', name: 'UFO', rarity: 'rare' },
+            { emoji: '🌌', name: 'Galaksi', rarity: 'rare' },
+            { emoji: '☄️', name: 'Komet', rarity: 'rare' },
+            { emoji: '🪐', name: 'Planet', rarity: 'rare' },
+            
+            // Epic (20 items)
+            { emoji: '🦄', name: 'Unicorn', rarity: 'epic' },
+            { emoji: '🐉', name: 'Naga', rarity: 'epic' },
+            { emoji: '🧚', name: 'Peri', rarity: 'epic' },
+            { emoji: '🧜‍♀️', name: 'Putri Duyung', rarity: 'epic' },
+            { emoji: '🦸', name: 'Superhero', rarity: 'epic' },
+            { emoji: '🦹', name: 'Supervillain', rarity: 'epic' },
+            { emoji: '🧙', name: 'Penyihir', rarity: 'epic' },
+            { emoji: '🧝', name: 'Peri Elf', rarity: 'epic' },
+            { emoji: '👹', name: 'Oni', rarity: 'epic' },
+            { emoji: '👺', name: 'Tengu', rarity: 'epic' },
+            { emoji: '💀', name: 'Tengkorak', rarity: 'epic' },
+            { emoji: '👻', name: 'Hantu', rarity: 'epic' },
+            { emoji: '👽', name: 'Alien', rarity: 'epic' },
+            { emoji: '🤖', name: 'Robot', rarity: 'epic' },
+            { emoji: '👾', name: 'Monster Game', rarity: 'epic' },
+            { emoji: '🎃', name: 'Labu Halloween', rarity: 'epic' },
+            { emoji: '🎄', name: 'Pohon Natal', rarity: 'epic' },
+            { emoji: '🎆', name: 'Kembang Api', rarity: 'epic' },
+            { emoji: '🎇', name: 'Sparkler', rarity: 'epic' },
+            { emoji: '🌠', name: 'Bintang Jatuh', rarity: 'epic' },
+            
+            // Legendary (8 items)
+            { emoji: '👁️', name: 'Mata Ketiga', rarity: 'legendary' },
+            { emoji: '🔱', name: 'Trisula', rarity: 'legendary' },
+            { emoji: '⚔️', name: 'Pedang', rarity: 'legendary' },
+            { emoji: '🛡️', name: 'Perisai', rarity: 'legendary' },
+            { emoji: '🏹', name: 'Panah', rarity: 'legendary' },
+            { emoji: '🔔', name: 'Lonceng Suci', rarity: 'legendary' },
+            { emoji: '🏅', name: 'Medali Emas', rarity: 'legendary' },
+            { emoji: '🎖️', name: 'Lencana', rarity: 'legendary' },
+            
+            // Mythic (2 items)
+            { emoji: '👑', name: 'Mahkota Dewa', rarity: 'mythic' },
+            { emoji: '💠', name: 'Inti Kristal', rarity: 'mythic' }
+        ];
+
+        // 6 Warna untuk Game
+        const colors = [
+            { id: 1, name: 'Merah', class: 'color-1' },
+            { id: 2, name: 'Cyan', class: 'color-2' },
+            { id: 3, name: 'Kuning', class: 'color-3' },
+            { id: 4, name: 'Abu-abu', class: 'color-4' },
+            { id: 5, name: 'Ungu', class: 'color-5' },
+            { id: 6, name: 'Pink', class: 'color-6' }
+        ];
+
+        // Level Config
+        const levelConfig = {
+            easy: { minSeq: 3, maxSeq: 4, points: 5 },
+            medium: { minSeq: 4, maxSeq: 5, points: 10 },
+            hard: { minSeq: 5, maxSeq: 6, points: 15 },
+            extreme: { minSeq: 6, maxSeq: 7, points: 20 }
+        };
+
+        // Audio
+        let lobbyMusic = document.getElementById('lobbyMusic');
+        let gameMusic = document.getElementById('gameMusic');
+
+        // Set volume
+        lobbyMusic.volume = 0.3;
+        gameMusic.volume = 1.0;
+
+        // Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showGameInfo() {
+            const nameInput = document.getElementById('playerName');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                alert('Masukkan namamu dulu! ✨');
+                nameInput.focus();
+                return;
+            }
+            
+            // Simpan nama player
+            gameState.playerName = name;
+            updateDisplay();
+            
+            if (gameState.musicEnabled) {
+                lobbyMusic.currentTime = 0; // Restart dari awal saat mulai dari lobby
+                lobbyMusic.volume = 0.3;
+                lobbyMusic.play().catch(() => {});
+            }
+            
+            showScreen('gameInfoScreen');
+        }
+
+        function showMainMenu() {
+            updateDisplay();
+            checkGachaAvailability();
+            showScreen('mainMenuScreen');
+            
+            // MUSIC LOGIC: Dari Cara Bermain → Menu Utama = LANJUTKAN (JANGAN restart)
+            if (gameState.musicEnabled) {
+                gameMusic.pause();
+                // TIDAK reset currentTime, biarkan musik lanjut
+                lobbyMusic.volume = 0.3;
+                lobbyMusic.play().catch(() => {});
+            }
+        }
+
+        function backToLobby() {
+            // Clear input field agar bisa diisi nama baru
+            document.getElementById('playerName').value = '';
+            showScreen('lobbyScreen');
+            if (gameState.musicEnabled) {
+                lobbyMusic.currentTime = 0; // Restart dari awal
+                lobbyMusic.play().catch(() => {});
+            }
+        }
+
+        function backToMainMenu() {
+            // MUSIC LOGIC: Dari Game → Menu Utama = RESTART dari awal
+            if (gameState.musicEnabled) {
+                gameMusic.pause();
+                lobbyMusic.currentTime = 0; // RESTART karena dari game
+                lobbyMusic.volume = 0.3;
+                lobbyMusic.play().catch(() => {});
+            }
+            showMainMenu();
+        }
+
+        function showLevelSelect() {
+            showScreen('levelScreen');
+        }
+
+        function showCollection() {
+            renderCollection();
+            showScreen('collectionScreen');
+        }
+
+        function updateDisplay() {
+            document.getElementById('menuPlayerName').textContent = gameState.playerName;
+            document.getElementById('menuPoints').textContent = gameState.points;
+            document.getElementById('menuCollection').textContent = `${gameState.collection.length}/${gameState.maxCollection}`;
+            document.getElementById('collectionCount').textContent = gameState.collection.length;
+            document.getElementById('gameScore').textContent = gameState.points;
+        }
+
+        // Check Gacha Availability
+        function checkGachaAvailability() {
+            const btn1 = document.getElementById('gachaBtn1');
+            const btn10 = document.getElementById('gachaBtn10');
+            const gachaInfo = document.getElementById('gachaInfo');
+            
+            if (gameState.points >= 5) {
+                btn1.disabled = false;
+                btn1.style.opacity = '1';
+            } else {
+                btn1.disabled = true;
+                btn1.style.opacity = '0.5';
+            }
+            
+            if (gameState.points >= 15) {
+                btn10.disabled = false;
+                btn10.style.opacity = '1';
+                gachaInfo.textContent = 'Poin Anda cukup untuk gacha!';
+                gachaInfo.style.color = '#4ecdc4';
+            } else if (gameState.points >= 5) {
+                btn10.disabled = true;
+                btn10.style.opacity = '0.5';
+                gachaInfo.textContent = `Butuh ${15 - gameState.points} poin lagi untuk 10x gacha!`;
+                gachaInfo.style.color = '#f59e0b';
+            } else {
+                btn10.disabled = true;
+                btn10.style.opacity = '0.5';
+                gachaInfo.textContent = 'Kumpulkan poin untuk gacha!';
+                gachaInfo.style.color = '#ff6b6b';
+            }
+        }
+
+        // Gacha System
+        function doGacha(times) {
+            const cost = times === 1 ? 5 : 15;
+            
+            if (gameState.points < cost) {
+                alert(`Poin tidak cukup! Butuh ${cost} poin untuk ${times}x gacha.`);
+                return;
+            }
+            
+            gameState.points -= cost;
+            updateDisplay();
+            checkGachaAvailability();
+            
+            const results = [];
+            for (let i = 0; i < times; i++) {
+                const rand = Math.random();
+                let rarity;
+                if (rand < 0.30) rarity = 'common';
+                else if (rand < 0.55) rarity = 'uncommon';
+                else if (rand < 0.75) rarity = 'rare';
+                else if (rand < 0.92) rarity = 'epic';
+                else if (rand < 0.99) rarity = 'legendary';
+                else rarity = 'mythic';
+                
+                const itemsOfRarity = collectionItems.filter(item => item.rarity === rarity);
+                const item = itemsOfRarity[Math.floor(Math.random() * itemsOfRarity.length)];
+                
+                if (!gameState.collection.find(i => i.name === item.name)) {
+                    gameState.collection.push(item);
+                }
+                
+                results.push(item);
+            }
+            
+            const bestItem = results.reduce((best, current) => {
+                const rarities = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6 };
+                return rarities[current.rarity] > rarities[best.rarity] ? current : best;
+            });
+            
+            document.getElementById('gachaResult').textContent = bestItem.emoji;
+            document.getElementById('itemRarity').textContent = `${bestItem.name} (${bestItem.rarity.toUpperCase()})`;
+            document.getElementById('itemRarity').className = `item-rarity ${bestItem.rarity}`;
+            
+            if (times > 1) {
+                document.getElementById('gachaModalText').textContent = `Kamu mendapatkan ${times} item! Yang terbaik:`;
+            } else {
+                document.getElementById('gachaModalText').textContent = 'Kamu mendapatkan:';
+            }
+            
+            document.getElementById('gachaModal').classList.add('active');
+            updateDisplay();
+        }
+
+        function closeGachaModal() {
+            document.getElementById('gachaModal').classList.remove('active');
+        }
+
+        // Level Selection
+        function selectLevel(level) {
+            gameState.currentLevel = level;
+            startGame();
+        }
+
+        // Game Logic
+        function startGame() {
+            gameState.points = 15;
+            updateDisplay();
+            showScreen('gameScreen');
+            
+            if (gameState.musicEnabled) {
+                lobbyMusic.pause();
+                gameMusic.currentTime = 0; // Restart dari awal setiap mulai game
+                gameMusic.volume = 1.0;
+                gameMusic.play().catch(() => {});
+            }
+            
+            setTimeout(() => generateLevel(), 1000);
+        }
+
+        function generateLevel() {
+            const config = levelConfig[gameState.currentLevel];
+            const sequenceLength = Math.floor(Math.random() * (config.maxSeq - config.minSeq + 1)) + config.minSeq;
+            
+            gameState.sequence = [];
+            for (let i = 0; i < sequenceLength; i++) {
+                const randomColor = Math.floor(Math.random() * 6) + 1;
+                gameState.sequence.push(randomColor);
+            }
+            
+            gameState.questionPosition = Math.floor(Math.random() * sequenceLength) + 1;
+            gameState.correctAnswer = gameState.sequence[gameState.questionPosition - 1];
+            
+            document.getElementById('gameLevel').textContent = gameState.currentLevel.toUpperCase();
+            
+            showSequence();
+        }
+
+        function showSequence() {
+            gameState.isShowingSequence = true;
+            const boxes = document.querySelectorAll('.seq-box');
+            
+            boxes.forEach(box => {
+                box.className = 'seq-box';
+            });
+            
+            document.getElementById('gameMessage').textContent = 'Perhatikan warnanya...';
+            document.getElementById('questionSection').style.display = 'none';
+            
+            let currentIndex = 0;
+            
+            function showNextColor() {
+                if (currentIndex >= gameState.sequence.length) {
+                    setTimeout(() => askQuestion(), 1000);
+                    return;
+                }
+                
+                if (currentIndex > 0) {
+                    boxes[currentIndex - 1].classList.remove('active');
+                    for (let i = 1; i <= 6; i++) {
+                        boxes[currentIndex - 1].classList.remove(`color-${i}`);
+                    }
+                }
+                
+                const currentBox = boxes[currentIndex];
+                const colorId = gameState.sequence[currentIndex];
+                
+                currentBox.classList.add('active', `color-${colorId}`);
+                
+                currentIndex++;
+                setTimeout(showNextColor, 1000);
+            }
+            
+            setTimeout(showNextColor, 500);
+        }
+
+        function askQuestion() {
+            gameState.isShowingSequence = false;
+            
+            const boxes = document.querySelectorAll('.seq-box');
+            boxes.forEach(box => {
+                box.classList.remove('active');
+                for (let i = 1; i <= 6; i++) {
+                    box.classList.remove(`color-${i}`);
+                }
+            });
+            
+            document.getElementById('questionPos').textContent = `${gameState.questionPosition}?`;
+            document.getElementById('gameMessage').textContent = 'Hafalkan! Warna apa di posisi itu?';
+            document.getElementById('questionSection').style.display = 'block';
+            
+            generateColorOptions();
+        }
+
+        function generateColorOptions() {
+            const container = document.getElementById('colorOptions');
+            container.innerHTML = '';
+            
+            const shuffledColors = [...colors].sort(() => Math.random() - 0.5);
+            
+            shuffledColors.forEach(color => {
+                const btn = document.createElement('button');
+                btn.className = `color-btn btn-${color.id}`;
+                btn.textContent = color.name;
+                btn.onclick = () => checkAnswer(color.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedColor) {
+            if (gameState.isShowingSequence) return;
+            
+            const config = levelConfig[gameState.currentLevel];
+            
+            if (selectedColor === gameState.correctAnswer) {
+                gameState.points += config.points;
+                
+                document.getElementById('gameMessage').textContent = `✅ Benar! +${config.points} poin`;
+                document.getElementById('gameMessage').style.color = '#4ecdc4';
+                
+                if (gameState.points % 50 === 0 && gameState.collection.length < gameState.maxCollection) {
+                    const newItem = collectionItems[gameState.collection.length];
+                    gameState.collection.push(newItem);
+                    setTimeout(() => {
+                        alert(`🎉 Item baru: ${newItem.emoji} ${newItem.name}`);
+                    }, 500);
+                }
+                
+                updateDisplay();
+                
+                if (gameState.points >= 100) {
+                    setTimeout(() => showGameOver(true), 1000);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById('questionSection').style.display = 'none';
+                        document.getElementById('gameMessage').style.color = 'white';
+                        generateLevel();
+                    }, 1500);
+                }
+            } else {
+                gameState.points = Math.max(0, gameState.points - 5);
+                
+                const correctColor = colors.find(c => c.id === gameState.correctAnswer);
+                document.getElementById('gameMessage').textContent = `❌ Salah! Jawaban: ${correctColor.name}`;
+                document.getElementById('gameMessage').style.color = '#ff6b6b';
+                
+                updateDisplay();
+                
+                if (gameState.points === 0) {
+                    setTimeout(() => showGameOver(false), 1000);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById('questionSection').style.display = 'none';
+                        document.getElementById('gameMessage').style.color = 'white';
+                        generateLevel();
+                    }, 2000);
+                }
+            }
+        }
+
+        function showGameOver(won) {
+            const modal = document.getElementById('gameOverModal');
+            const title = document.getElementById('gameOverTitle');
+            const message = document.getElementById('gameOverMessage');
+            
+            if (won) {
+                title.textContent = 'Selamat! 🎉';
+                message.textContent = 'Kamu mencapai target 100 poin!';
+            } else {
+                title.textContent = 'Game Over 😔';
+                message.textContent = 'Skormu habis. Coba lagi!';
+            }
+            
+            document.getElementById('finalScore').textContent = gameState.points;
+            modal.classList.add('active');
+        }
+
+        function closeGameOver() {
+            document.getElementById('gameOverModal').classList.remove('active');
+            backToMainMenu();
+        }
+
+        // Collection
+        function renderCollection() {
+            const grid = document.getElementById('collectionGrid');
+            grid.innerHTML = '';
+            
+            document.getElementById('foundCount').textContent = gameState.collection.length;
+            
+            for (let i = 0; i < gameState.maxCollection; i++) {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'collection-item';
+                
+                if (gameState.collection[i]) {
+                    itemDiv.classList.add('found', gameState.collection[i].rarity);
+                    itemDiv.textContent = gameState.collection[i].emoji;
+                    itemDiv.title = `${gameState.collection[i].name} (${gameState.collection[i].rarity})`;
+                } else {
+                    itemDiv.classList.add('not-found');
+                    if (collectionItems[i]) {
+                        itemDiv.textContent = collectionItems[i].emoji;
+                        itemDiv.setAttribute('data-tier', collectionItems[i].rarity.substring(0, 3).toUpperCase());
+                        itemDiv.title = `${collectionItems[i].name} - Belum didapatkan`;
+                    } else {
+                        itemDiv.textContent = '?';
+                    }
+                }
+                
+                grid.appendChild(itemDiv);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎮 Magic Colors - Game Loaded!');
+            
+            // Load saved collection tapi JANGAN tampilkan nama sebelumnya
+            const savedCollection = localStorage.getItem('collection');
+            if (savedCollection) {
+                gameState.collection = JSON.parse(savedCollection);
+            }
+            
+            // Input field tetap kosong dengan placeholder sederhana
+            const nameInput = document.getElementById('playerName');
+            nameInput.value = '';
+            nameInput.placeholder = 'Masukkan namamu...';
+            
+            // Tambahkan event listener untuk Enter key
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    showGameInfo();
+                }
+            });
+            
+            // Tambahkan touch event untuk button
+            const startBtn = document.getElementById('startBtn');
+            startBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault(); // Mencegah double tap
+                showGameInfo();
+            });
+        });
+
+        // Save data before closing
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('playerName', gameState.playerName);
+            localStorage.setItem('collection', JSON.stringify(gameState.collection));
+        });
+
+        // Prevent double-tap zoom
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
